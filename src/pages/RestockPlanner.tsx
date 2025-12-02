@@ -62,18 +62,18 @@ export default function RestockPlanner() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg p-8 text-white mb-8">
+      <div className="glass-card p-8">
         <div className="space-y-2">
-          <h1 className="text-4xl font-bold">📈 Restock Planner</h1>
-          <p className="text-purple-100">AI-powered demand forecasting and intelligent inventory planning to maximize profits</p>
+          <h1 className="text-4xl font-bold text-foreground">📈 Restock Planner</h1>
+          <p className="text-muted-foreground">AI-powered demand forecasting and intelligent inventory planning to maximize profits</p>
         </div>
       </div>
 
       {/* Input Form */}
-      <Card className="border-purple-200 bg-gradient-to-br from-white to-purple-50/20 hover:shadow-lg transition-shadow">
-        <CardHeader className="bg-gradient-to-r from-purple-50 to-pink-50 border-b border-purple-100">
-          <CardTitle className="flex items-center gap-2 text-purple-600">
-            <Sparkles className="h-5 w-5" />
+      <Card className="glass-card hover:shadow-glow transition-shadow">
+        <CardHeader className="border-b border-card-glass-border">
+          <CardTitle className="flex items-center gap-2 text-foreground">
+            <Sparkles className="h-5 w-5 text-primary" />
             ✨ Generate Restock Plan
           </CardTitle>
         </CardHeader>
@@ -86,7 +86,7 @@ export default function RestockPlanner() {
                 value={shopId}
                 onChange={(e) => setShopId(e.target.value)}
                 placeholder="SHOP-001"
-                className="border-purple-200 focus:ring-purple-500"
+                className="glass-card-sm border-card-glass-border focus:ring-primary/20"
               />
             </div>
             <div className="space-y-2">
@@ -98,13 +98,13 @@ export default function RestockPlanner() {
                 onChange={(e) => setBudget(e.target.value)}
                 placeholder="50000"
                 min="0"
-                className="border-purple-200 focus:ring-purple-500"
+                className="glass-card-sm border-card-glass-border focus:ring-primary/20"
               />
             </div>
             <div className="space-y-2">
               <Label htmlFor="goal">Goal</Label>
               <Select value={goal} onValueChange={(value: "profit" | "volume" | "balanced") => setGoal(value)}>
-                <SelectTrigger className="border-purple-200">
+                <SelectTrigger className="glass-card-sm border-card-glass-border">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -124,12 +124,12 @@ export default function RestockPlanner() {
                 placeholder="14"
                 min="1"
                 max="90"
-                className="border-purple-200 focus:ring-purple-500"
+                className="glass-card-sm border-card-glass-border focus:ring-primary/20"
               />
             </div>
           </div>
           <Button 
-            className="mt-4 gap-2 bg-purple-600 hover:bg-purple-700" 
+            className="mt-4 gap-2 bg-primary hover:bg-primary/90 text-primary-foreground shadow-nav-active" 
             onClick={handleGeneratePlan}
             disabled={restockMutation.isPending}
           >
@@ -149,7 +149,7 @@ export default function RestockPlanner() {
       </Card>
 
       {restockMutation.isError && (
-        <Card className="border-destructive">
+        <Card className="glass-card border-destructive">
           <CardContent className="pt-6">
             <p className="text-destructive">
               {restockMutation.error?.message || "Failed to generate restock plan"}
@@ -162,12 +162,12 @@ export default function RestockPlanner() {
         <>
           {/* Summary Cards */}
           <div className="grid gap-4 md:grid-cols-4">
-            <Card className="stat-card">
+            <Card className="glass-card">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-medium text-muted-foreground">Predicted Demand</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">{restockData.summary.totalQuantity} units</div>
+                <div className="text-2xl font-bold text-foreground">{restockData.summary.totalQuantity} units</div>
                 <p className="text-xs text-success flex items-center mt-1">
                   <TrendingUp className="h-3 w-3 mr-1" />
                   {restockData.summary.expectedROI.toFixed(1)}% ROI
@@ -175,29 +175,29 @@ export default function RestockPlanner() {
               </CardContent>
             </Card>
 
-            <Card className="stat-card">
+            <Card className="glass-card">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-medium text-muted-foreground">Restock Items</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">{restockData.summary.totalProducts}</div>
+                <div className="text-2xl font-bold text-foreground">{restockData.summary.totalProducts}</div>
                 <p className="text-xs text-muted-foreground mt-1">Products need restocking</p>
               </CardContent>
             </Card>
 
-            <Card className="stat-card">
+            <Card className="glass-card">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-medium text-muted-foreground">Est. Investment</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">₱{restockData.summary.totalCost.toLocaleString()}</div>
+                <div className="text-2xl font-bold text-foreground">₱{restockData.summary.totalCost.toLocaleString()}</div>
                 <p className="text-xs text-muted-foreground mt-1">
                   {restockData.summary.budgetUtilization.toFixed(1)}% of budget
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="stat-card">
+            <Card className="glass-card">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-medium text-muted-foreground">Expected Profit</CardTitle>
               </CardHeader>
@@ -210,10 +210,10 @@ export default function RestockPlanner() {
 
           {/* Forecast Chart */}
           {chartData.length > 0 && (
-            <Card>
+            <Card className="glass-card">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <TrendingUp className="h-5 w-5" />
+                <CardTitle className="flex items-center gap-2 text-foreground">
+                  <TrendingUp className="h-5 w-5 text-primary" />
                   Sales Forecast & Restock Levels
                 </CardTitle>
               </CardHeader>
@@ -223,7 +223,7 @@ export default function RestockPlanner() {
                     <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                     <XAxis dataKey="date" className="text-xs" />
                     <YAxis className="text-xs" />
-                    <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--card))', border: '1px solid hsl(var(--border))' }} />
+                    <Tooltip contentStyle={{ backgroundColor: 'rgba(255, 255, 255, 0.9)', border: '1px solid rgba(255, 255, 255, 0.5)', borderRadius: '12px', backdropFilter: 'blur(10px)' }} />
                     <Legend />
                     <Line 
                       type="monotone" 
@@ -249,17 +249,17 @@ export default function RestockPlanner() {
           )}
 
           {/* Restock Recommendations */}
-          <Card>
+          <Card className="glass-card">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Package className="h-5 w-5" />
+              <CardTitle className="flex items-center gap-2 text-foreground">
+                <Package className="h-5 w-5 text-primary" />
                 Restock Recommendations
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
                 {restockData.recommendations.map((item, index) => (
-                  <div key={index} className="flex items-center justify-between p-4 rounded-lg border bg-card hover:shadow-md transition-smooth">
+                  <div key={index} className="flex items-center justify-between p-4 glass-card-sm hover:shadow-glow transition-smooth">
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-1">
                         <h3 className="font-semibold">{item.productName}</h3>
@@ -290,17 +290,17 @@ export default function RestockPlanner() {
 
           {/* Insights */}
           {restockData.insights && restockData.insights.length > 0 && (
-            <Card>
+            <Card className="glass-card">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Calendar className="h-5 w-5" />
+                <CardTitle className="flex items-center gap-2 text-foreground">
+                  <Calendar className="h-5 w-5 text-primary" />
                   AI Insights
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-2">
                   {restockData.insights.map((insight, index) => (
-                    <div key={index} className="p-3 rounded-lg bg-primary/10 border border-primary/20">
+                    <div key={index} className="p-3 glass-card-sm">
                       <div className="text-sm text-foreground">{insight}</div>
                     </div>
                   ))}
@@ -311,14 +311,14 @@ export default function RestockPlanner() {
 
           {/* Warnings */}
           {restockData.warnings && restockData.warnings.length > 0 && (
-            <Card className="border-warning">
+            <Card className="glass-card border-warning">
               <CardHeader>
                 <CardTitle className="text-warning">Warnings</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-2">
                   {restockData.warnings.map((warning, index) => (
-                    <div key={index} className="p-3 rounded-lg bg-warning/10 border border-warning/20">
+                    <div key={index} className="p-3 glass-card-sm border-warning/20">
                       <div className="text-sm text-warning">{warning}</div>
                     </div>
                   ))}

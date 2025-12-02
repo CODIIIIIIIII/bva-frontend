@@ -34,13 +34,13 @@ const getStatusLabel = (reasons: string[]) => {
 const getPlatformColor = (platform: string) => {
   switch (platform) {
     case "Shopee":
-      return "bg-orange-500/10 text-orange-700 border-orange-200";
+      return "glass-card-sm text-primary border-primary/20";
     case "Lazada":
-      return "bg-blue-500/10 text-blue-700 border-blue-200";
+      return "glass-card-sm text-primary border-primary/20";
     case "TikTok":
-      return "bg-pink-500/10 text-pink-700 border-pink-200";
+      return "glass-card-sm text-primary border-primary/20";
     default:
-      return "bg-gray-500/10 text-gray-700 border-gray-200";
+      return "glass-card-sm text-muted-foreground border-card-glass-border";
   }
 };
 
@@ -191,17 +191,17 @@ export default function Inventory() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-gradient-to-r from-teal-500 to-blue-500 rounded-lg p-8 text-white mb-8">
+      <div className="glass-card p-8">
         <div className="flex items-center justify-between">
           <div className="space-y-2">
-            <h1 className="text-4xl font-bold">📦 Smart Inventory</h1>
-            <p className="text-teal-100">Monitor at-risk products and optimize stock levels</p>
+            <h1 className="text-4xl font-bold text-foreground">📦 Smart Inventory</h1>
+            <p className="text-muted-foreground">Monitor at-risk products and optimize stock levels</p>
           </div>
         </div>
       </div>
 
       <div className="flex gap-2 items-center">
-        <Button variant="outline" onClick={() => refetch()} disabled={isLoading}>
+        <Button variant="outline" onClick={() => refetch()} disabled={isLoading} className="glass-card-sm">
           {isLoading ? (
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
@@ -212,12 +212,12 @@ export default function Inventory() {
           placeholder="Search products by name or SKU..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="flex-1 max-w-sm"
+          className="flex-1 max-w-sm glass-card-sm border-card-glass-border"
         />
       </div>
 
       {isLoading && !atRiskItems.length && (
-        <Card>
+        <Card className="glass-card">
           <CardContent className="pt-6">
             <div className="flex items-center justify-center py-8">
               <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
@@ -229,17 +229,17 @@ export default function Inventory() {
 
       {(atRiskItems.length > 0 || showMockData) && (
         <>
-          <Card className="border-teal-100 bg-gradient-to-br from-white to-teal-50/20">
+          <Card className="glass-card">
             <CardHeader>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                  <Button variant="outline" className="gap-2 border-teal-200 hover:bg-teal-50">
+                  <Button variant="outline" className="gap-2 glass-card-sm">
                     <Filter className="h-4 w-4" />
                     Filters
                   </Button>
                 </div>
                 {isShowingMockData && (
-                  <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
+                  <Badge variant="outline" className="glass-card-sm text-primary border-primary/20">
                     Sample Data
                   </Badge>
                 )}
@@ -320,17 +320,17 @@ export default function Inventory() {
           </Card>
 
           <div className="grid gap-4 md:grid-cols-3">
-            <Card>
+            <Card className="glass-card">
               <CardHeader>
                 <CardTitle className="text-sm font-medium text-muted-foreground">Total Products</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">{meta?.total_products || 0}</div>
+                <div className="text-2xl font-bold text-foreground">{meta?.total_products || 0}</div>
                 <p className="text-xs text-muted-foreground mt-1">Across all platforms</p>
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="glass-card">
               <CardHeader>
                 <CardTitle className="text-sm font-medium text-muted-foreground">At-Risk Items</CardTitle>
               </CardHeader>
@@ -340,12 +340,12 @@ export default function Inventory() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="glass-card">
               <CardHeader>
                 <CardTitle className="text-sm font-medium text-muted-foreground">Last Analysis</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">
+                <div className="text-2xl font-bold text-foreground">
                   {meta?.analysis_date 
                     ? new Date(meta.analysis_date).toLocaleDateString()
                     : "N/A"}

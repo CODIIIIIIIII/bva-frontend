@@ -28,50 +28,51 @@ const stockAlerts = [
 export default function Dashboard() {
   return (
     <div className="space-y-6">
-      <div className="bg-gradient-to-r from-blue-500 to-cyan-500 rounded-lg p-8 text-white mb-8">
+      {/* Welcome Header */}
+      <div className="glass-card p-8">
         <div className="space-y-2">
-          <h1 className="text-4xl font-bold">👋 Welcome Back! Dashboard</h1>
-          <p className="text-blue-100">Overview of your multi-platform business performance</p>
+          <h1 className="text-4xl font-bold text-foreground">👋 Welcome Back! Dashboard</h1>
+          <p className="text-muted-foreground">Overview of your multi-platform business performance</p>
         </div>
       </div>
 
       {/* Key Metrics */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <Card className="border-blue-200 bg-blue-50/30">
+        <Card className="glass-card">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-blue-600">Total Sales</CardTitle>
-            <DollarSign className="h-4 w-4 text-blue-600" />
+            <CardTitle className="text-sm font-medium text-foreground">Total Sales</CardTitle>
+            <DollarSign className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold">₱2,345,678</div>
-            <p className="text-xs text-green-600 flex items-center mt-1">
+            <div className="text-3xl font-bold text-foreground">₱2,345,678</div>
+            <p className="text-xs text-success flex items-center mt-1">
               <TrendingUp className="h-3 w-3 mr-1" />
               +18.2% from last month
             </p>
           </CardContent>
         </Card>
 
-        <Card className="border-cyan-200 bg-cyan-50/30">
+        <Card className="glass-card">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-cyan-600">Total Orders</CardTitle>
-            <ShoppingCart className="h-4 w-4 text-cyan-600" />
+            <CardTitle className="text-sm font-medium text-foreground">Total Orders</CardTitle>
+            <ShoppingCart className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold">4,892</div>
-            <p className="text-xs text-green-600 flex items-center mt-1">
+            <div className="text-3xl font-bold text-foreground">4,892</div>
+            <p className="text-xs text-success flex items-center mt-1">
               <TrendingUp className="h-3 w-3 mr-1" />
               +12.5% from last month
             </p>
           </CardContent>
         </Card>
 
-        <Card className="border-indigo-200 bg-indigo-50/30">
+        <Card className="glass-card">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-indigo-600">Active Products</CardTitle>
-            <Package className="h-4 w-4 text-indigo-600" />
+            <CardTitle className="text-sm font-medium text-foreground">Active Products</CardTitle>
+            <Package className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold">347</div>
+            <div className="text-3xl font-bold text-foreground">347</div>
             <p className="text-xs text-muted-foreground flex items-center mt-1">
               <TrendingDown className="h-3 w-3 mr-1" />
               -3 from last week
@@ -79,13 +80,13 @@ export default function Dashboard() {
           </CardContent>
         </Card>
 
-        <Card className="border-orange-200 bg-orange-50/30">
+        <Card className="glass-card">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-orange-600">Stock Alerts</CardTitle>
-            <AlertCircle className="h-4 w-4 text-orange-600" />
+            <CardTitle className="text-sm font-medium text-foreground">Stock Alerts</CardTitle>
+            <AlertCircle className="h-4 w-4 text-warning" />
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-orange-600">23</div>
+            <div className="text-3xl font-bold text-warning">23</div>
             <p className="text-xs text-muted-foreground mt-1">
               Items need attention
             </p>
@@ -95,9 +96,9 @@ export default function Dashboard() {
 
       {/* Charts */}
       <div className="grid gap-4 md:grid-cols-2">
-        <Card className="border-blue-100 bg-gradient-to-br from-white to-blue-50/20">
+        <Card className="glass-card">
           <CardHeader>
-            <CardTitle className="text-blue-700">📊 Platform Performance</CardTitle>
+            <CardTitle className="text-foreground">📊 Platform Performance</CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>
@@ -105,7 +106,7 @@ export default function Dashboard() {
                 <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                 <XAxis dataKey="month" className="text-xs" />
                 <YAxis className="text-xs" />
-                <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--card))', border: '1px solid hsl(var(--border))' }} />
+                <Tooltip contentStyle={{ backgroundColor: 'rgba(255, 255, 255, 0.9)', border: '1px solid rgba(255, 255, 255, 0.5)', borderRadius: '12px', backdropFilter: 'blur(10px)' }} />
                 <Legend />
                 <Bar dataKey="shopee" fill="hsl(var(--chart-1))" name="Shopee" />
                 <Bar dataKey="lazada" fill="hsl(var(--chart-2))" name="Lazada" />
@@ -115,9 +116,9 @@ export default function Dashboard() {
           </CardContent>
         </Card>
 
-        <Card className="border-cyan-100 bg-gradient-to-br from-white to-cyan-50/20">
+        <Card className="glass-card">
           <CardHeader>
-            <CardTitle className="text-cyan-700">📈 Sales Trend (6 Months)</CardTitle>
+            <CardTitle className="text-foreground">📈 Sales Trend (6 Months)</CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>
@@ -125,7 +126,7 @@ export default function Dashboard() {
                 <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                 <XAxis dataKey="month" className="text-xs" />
                 <YAxis className="text-xs" />
-                <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--card))', border: '1px solid hsl(var(--border))' }} />
+                <Tooltip contentStyle={{ backgroundColor: 'rgba(255, 255, 255, 0.9)', border: '1px solid rgba(255, 255, 255, 0.5)', borderRadius: '12px', backdropFilter: 'blur(10px)' }} />
                 <Legend />
                 <Line type="monotone" dataKey="shopee" stroke="hsl(var(--chart-1))" strokeWidth={2} name="Shopee" />
                 <Line type="monotone" dataKey="lazada" stroke="hsl(var(--chart-2))" strokeWidth={2} name="Lazada" />
@@ -138,20 +139,20 @@ export default function Dashboard() {
 
       {/* Tables */}
       <div className="grid gap-4 md:grid-cols-2">
-        <Card>
+        <Card className="glass-card">
           <CardHeader>
-            <CardTitle>Top Selling Products</CardTitle>
+            <CardTitle className="text-foreground">Top Selling Products</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               {topProducts.map((product, index) => (
-                <div key={index} className="flex items-center justify-between">
+                <div key={index} className="flex items-center justify-between glass-card-sm p-3">
                   <div className="flex-1">
-                    <p className="font-medium text-sm">{product.name}</p>
+                    <p className="font-medium text-sm text-foreground">{product.name}</p>
                     <p className="text-xs text-muted-foreground">{product.platform}</p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold">{product.sales}</span>
+                    <span className="font-semibold text-foreground">{product.sales}</span>
                     {product.trend === "up" ? (
                       <TrendingUp className="h-4 w-4 text-success" />
                     ) : (
@@ -164,16 +165,16 @@ export default function Dashboard() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="glass-card">
           <CardHeader>
-            <CardTitle>Stock Alerts</CardTitle>
+            <CardTitle className="text-foreground">Stock Alerts</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               {stockAlerts.map((item, index) => (
-                <div key={index} className="flex items-center justify-between">
+                <div key={index} className="flex items-center justify-between glass-card-sm p-3">
                   <div className="flex-1">
-                    <p className="font-medium text-sm">{item.product}</p>
+                    <p className="font-medium text-sm text-foreground">{item.product}</p>
                     <p className="text-xs text-muted-foreground">
                       {item.status === "critical" && "Critical - Restock Now"}
                       {item.status === "low" && "Low Stock"}
@@ -181,7 +182,7 @@ export default function Dashboard() {
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold">{item.stock}</span>
+                    <span className="font-semibold text-foreground">{item.stock}</span>
                     <AlertCircle className={`h-4 w-4 ${
                       item.status === "critical" ? "text-destructive" :
                       item.status === "low" ? "text-warning" :

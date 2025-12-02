@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
 import { AxiosError } from "axios";
+import { ArrowLeft } from "lucide-react";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -41,26 +42,39 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-blue-500 via-blue-600 to-cyan-600 p-4">
+    <div className="min-h-screen w-full flex items-center justify-center p-4 relative" style={{ background: 'var(--background-gradient)' }}>
+      {/* Back to Landing Page Button - Upper Left Corner (Subtle) */}
+      <div className="absolute top-4 left-4">
+        <Button
+          variant="ghost"
+          onClick={() => navigate("/")}
+          className="text-muted-foreground hover:text-foreground hover:bg-primary/5 transition-smooth opacity-60 hover:opacity-100"
+          size="sm"
+        >
+          <ArrowLeft className="h-3.5 w-3.5 mr-1.5" />
+          <span className="text-sm">Back to Home</span>
+        </Button>
+      </div>
+
       <div className="w-full max-w-md">
         {/* Header Section */}
         <div className="text-center mb-8">
           <div className="flex justify-center mb-4">
-            <div className="h-20 w-20 rounded-2xl bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center">
-              <div className="text-4xl font-bold bg-gradient-to-br from-white to-blue-100 bg-clip-text text-transparent">BVA</div>
+            <div className="h-20 w-20 glass-card-sm flex items-center justify-center">
+              <div className="text-4xl font-bold text-primary">BVA</div>
             </div>
           </div>
-          <h1 className="text-4xl font-bold text-white mb-2">Business Virtual Assistant</h1>
-          <p className="text-blue-100">AI-powered inventory & marketing automation</p>
+          <h1 className="text-4xl font-bold text-foreground mb-2">Business Virtual Assistant</h1>
+          <p className="text-muted-foreground">AI-powered inventory & marketing automation</p>
         </div>
 
-        {/* Login Card */}
-        <Card className="border-white/20 bg-white/95 backdrop-blur-sm shadow-2xl">
-          <CardHeader className="bg-gradient-to-r from-blue-50 to-cyan-50 border-b border-blue-100">
-            <CardTitle className="text-blue-900">👋 Welcome Back</CardTitle>
-            <CardDescription className="text-blue-700">Sign in to manage your e-commerce business</CardDescription>
+        {/* Login Card - Centered Glass Card */}
+        <Card className="glass-card shadow-card">
+          <CardHeader className="border-b border-card-glass-border">
+            <CardTitle className="text-foreground">👋 Welcome Back</CardTitle>
+            <CardDescription className="text-muted-foreground">Sign in to manage your e-commerce business</CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="pt-6">
             <form onSubmit={handleLogin} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="email" className="text-foreground font-medium">Email</Label>
@@ -70,7 +84,7 @@ export default function Login() {
                   placeholder="seller@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="border-blue-200 focus:ring-blue-500 focus:border-blue-500"
+                  className="glass-card-sm border-card-glass-border focus:ring-primary/20"
                   required
                 />
               </div>
@@ -83,16 +97,20 @@ export default function Login() {
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="border-blue-200 focus:ring-blue-500 focus:border-blue-500"
+                  className="glass-card-sm border-card-glass-border focus:ring-primary/20"
                   required
                 />
               </div>
 
-              <Button type="submit" className="w-full bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-semibold py-2 h-11" disabled={isSubmitting || isLoading}>
+              <Button 
+                type="submit" 
+                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-2 h-11 rounded-md shadow-nav-active" 
+                disabled={isSubmitting || isLoading}
+              >
                 {isSubmitting ? "Signing in..." : "Sign In"}
               </Button>
 
-              <div className="text-center text-sm text-blue-600 bg-blue-50 p-2 rounded-lg border border-blue-200">
+              <div className="text-center text-sm text-muted-foreground glass-card-sm p-3 rounded-md">
                 Demo: Use any email and password to login
               </div>
             </form>
@@ -100,7 +118,7 @@ export default function Login() {
         </Card>
 
         {/* Footer */}
-        <div className="mt-6 text-center text-sm text-white/80">
+        <div className="mt-6 text-center text-sm text-muted-foreground">
           <p>🔗 Connect Shopee • Lazada • TikTok Shop</p>
         </div>
       </div>
