@@ -28,48 +28,50 @@ const stockAlerts = [
 export default function Dashboard() {
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold text-foreground mb-2">Dashboard</h1>
-        <p className="text-muted-foreground">Overview of your multi-platform business performance</p>
+      <div className="bg-gradient-to-r from-blue-500 to-cyan-500 rounded-lg p-8 text-white mb-8">
+        <div className="space-y-2">
+          <h1 className="text-4xl font-bold">👋 Welcome Back! Dashboard</h1>
+          <p className="text-blue-100">Overview of your multi-platform business performance</p>
+        </div>
       </div>
 
       {/* Key Metrics */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <Card className="stat-card">
+        <Card className="border-blue-200 bg-blue-50/30">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Total Sales</CardTitle>
-            <DollarSign className="h-4 w-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium text-blue-600">Total Sales</CardTitle>
+            <DollarSign className="h-4 w-4 text-blue-600" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">₱2,345,678</div>
-            <p className="text-xs text-success flex items-center mt-1">
+            <div className="text-3xl font-bold">₱2,345,678</div>
+            <p className="text-xs text-green-600 flex items-center mt-1">
               <TrendingUp className="h-3 w-3 mr-1" />
               +18.2% from last month
             </p>
           </CardContent>
         </Card>
 
-        <Card className="stat-card">
+        <Card className="border-cyan-200 bg-cyan-50/30">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Total Orders</CardTitle>
-            <ShoppingCart className="h-4 w-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium text-cyan-600">Total Orders</CardTitle>
+            <ShoppingCart className="h-4 w-4 text-cyan-600" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">4,892</div>
-            <p className="text-xs text-success flex items-center mt-1">
+            <div className="text-3xl font-bold">4,892</div>
+            <p className="text-xs text-green-600 flex items-center mt-1">
               <TrendingUp className="h-3 w-3 mr-1" />
               +12.5% from last month
             </p>
           </CardContent>
         </Card>
 
-        <Card className="stat-card">
+        <Card className="border-indigo-200 bg-indigo-50/30">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Active Products</CardTitle>
-            <Package className="h-4 w-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium text-indigo-600">Active Products</CardTitle>
+            <Package className="h-4 w-4 text-indigo-600" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">347</div>
+            <div className="text-3xl font-bold">347</div>
             <p className="text-xs text-muted-foreground flex items-center mt-1">
               <TrendingDown className="h-3 w-3 mr-1" />
               -3 from last week
@@ -77,13 +79,13 @@ export default function Dashboard() {
           </CardContent>
         </Card>
 
-        <Card className="stat-card border-warning/50 bg-warning/5">
+        <Card className="border-orange-200 bg-orange-50/30">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-warning">Stock Alerts</CardTitle>
-            <AlertCircle className="h-4 w-4 text-warning" />
+            <CardTitle className="text-sm font-medium text-orange-600">Stock Alerts</CardTitle>
+            <AlertCircle className="h-4 w-4 text-orange-600" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-warning">23</div>
+            <div className="text-3xl font-bold text-orange-600">23</div>
             <p className="text-xs text-muted-foreground mt-1">
               Items need attention
             </p>
@@ -93,9 +95,9 @@ export default function Dashboard() {
 
       {/* Charts */}
       <div className="grid gap-4 md:grid-cols-2">
-        <Card>
+        <Card className="border-blue-100 bg-gradient-to-br from-white to-blue-50/20">
           <CardHeader>
-            <CardTitle>Platform Performance</CardTitle>
+            <CardTitle className="text-blue-700">📊 Platform Performance</CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>
@@ -113,9 +115,9 @@ export default function Dashboard() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="border-cyan-100 bg-gradient-to-br from-white to-cyan-50/20">
           <CardHeader>
-            <CardTitle>Sales Trend (6 Months)</CardTitle>
+            <CardTitle className="text-cyan-700">📈 Sales Trend (6 Months)</CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>

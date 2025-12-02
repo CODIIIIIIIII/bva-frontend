@@ -75,94 +75,96 @@ const getPlatformColor = (platform: string) => {
 export default function MarketMate() {
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold text-foreground mb-2">MarketMate</h1>
-          <p className="text-muted-foreground">AI-powered marketing automation for your products</p>
+      <div className="bg-gradient-to-r from-orange-500 to-amber-500 rounded-lg p-8 text-white mb-8">
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-4xl font-bold mb-2">🎯 MarketMate</h1>
+            <p className="text-orange-100">AI-powered marketing automation for your products</p>
+          </div>
+          <Button className="gap-2 bg-white text-orange-600 hover:bg-orange-50">
+            <Sparkles className="h-4 w-4" />
+            Generate New Campaign
+          </Button>
         </div>
-        <Button className="gap-2 gradient-primary text-white border-0">
-          <Sparkles className="h-4 w-4" />
-          Generate New Campaign
-        </Button>
       </div>
 
       {/* Summary Cards */}
       <div className="grid gap-4 md:grid-cols-4">
-        <Card className="stat-card">
+        <Card className="border-orange-200 bg-orange-50/30">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Total Campaigns</CardTitle>
+            <CardTitle className="text-sm font-medium text-orange-600">Total Campaigns</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">24</div>
+            <div className="text-3xl font-bold">24</div>
             <p className="text-xs text-muted-foreground mt-1">Active across platforms</p>
           </CardContent>
         </Card>
 
-        <Card className="stat-card">
+        <Card className="border-amber-200 bg-amber-50/30">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Total Reach</CardTitle>
+            <CardTitle className="text-sm font-medium text-amber-600">Total Reach</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">45.2K</div>
-            <p className="text-xs text-success flex items-center mt-1">
+            <div className="text-3xl font-bold">45.2K</div>
+            <p className="text-xs text-green-600 flex items-center mt-1">
               <TrendingUp className="h-3 w-3 mr-1" />
               +32% this week
             </p>
           </CardContent>
         </Card>
 
-        <Card className="stat-card">
+        <Card className="border-orange-200 bg-orange-50/30">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Engagement Rate</CardTitle>
+            <CardTitle className="text-sm font-medium text-orange-600">Engagement Rate</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">14.8%</div>
-            <p className="text-xs text-success flex items-center mt-1">
+            <div className="text-3xl font-bold">14.8%</div>
+            <p className="text-xs text-green-600 flex items-center mt-1">
               <TrendingUp className="h-3 w-3 mr-1" />
               Above average
             </p>
           </CardContent>
         </Card>
 
-        <Card className="stat-card">
+        <Card className="border-yellow-200 bg-yellow-50/30">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Scheduled Posts</CardTitle>
+            <CardTitle className="text-sm font-medium text-yellow-600">Scheduled Posts</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">8</div>
+            <div className="text-3xl font-bold">8</div>
             <p className="text-xs text-muted-foreground mt-1">Next 7 days</p>
           </CardContent>
         </Card>
       </div>
 
       {/* Campaign Playbooks */}
-      <Card>
+      <Card className="border-orange-100 bg-gradient-to-br from-orange-50/50 to-amber-50/30">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
+          <CardTitle className="flex items-center gap-2 text-orange-700">
             <Sparkles className="h-5 w-5" />
-            AI Campaign Playbooks
+            ✨ AI Campaign Playbooks
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-            <Button variant="outline" className="h-auto flex-col items-start p-4 hover:border-primary">
-              <Megaphone className="h-5 w-5 mb-2 text-primary" />
-              <div className="font-semibold mb-1">Flash Sale</div>
+            <Button variant="outline" className="h-auto flex-col items-start p-4 hover:bg-orange-50 border-orange-200 hover:border-orange-300">
+              <Megaphone className="h-5 w-5 mb-2 text-orange-600" />
+              <div className="font-semibold mb-1 text-foreground">Flash Sale</div>
               <div className="text-xs text-muted-foreground text-left">Create urgency with limited-time offers</div>
             </Button>
-            <Button variant="outline" className="h-auto flex-col items-start p-4 hover:border-primary">
-              <Calendar className="h-5 w-5 mb-2 text-success" />
-              <div className="font-semibold mb-1">Payday Promo</div>
+            <Button variant="outline" className="h-auto flex-col items-start p-4 hover:bg-amber-50 border-amber-200 hover:border-amber-300">
+              <Calendar className="h-5 w-5 mb-2 text-amber-600" />
+              <div className="font-semibold mb-1 text-foreground">Payday Promo</div>
               <div className="text-xs text-muted-foreground text-left">Target 15th & 30th with special deals</div>
             </Button>
-            <Button variant="outline" className="h-auto flex-col items-start p-4 hover:border-primary">
-              <TrendingUp className="h-5 w-5 mb-2 text-warning" />
-              <div className="font-semibold mb-1">Trending Product</div>
+            <Button variant="outline" className="h-auto flex-col items-start p-4 hover:bg-orange-50 border-orange-200 hover:border-orange-300">
+              <TrendingUp className="h-5 w-5 mb-2 text-orange-600" />
+              <div className="font-semibold mb-1 text-foreground">Trending Product</div>
               <div className="text-xs text-muted-foreground text-left">Leverage viral products and trends</div>
             </Button>
-            <Button variant="outline" className="h-auto flex-col items-start p-4 hover:border-primary">
-              <Eye className="h-5 w-5 mb-2 text-accent" />
-              <div className="font-semibold mb-1">New Arrival</div>
+            <Button variant="outline" className="h-auto flex-col items-start p-4 hover:bg-yellow-50 border-yellow-200 hover:border-yellow-300">
+              <Eye className="h-5 w-5 mb-2 text-yellow-600" />
+              <div className="font-semibold mb-1 text-foreground">New Arrival</div>
               <div className="text-xs text-muted-foreground text-left">Announce new products with impact</div>
             </Button>
           </div>
@@ -170,19 +172,19 @@ export default function MarketMate() {
       </Card>
 
       {/* Campaign List */}
-      <Card>
+      <Card className="border-orange-100 bg-gradient-to-b from-white to-orange-50/20">
         <CardHeader>
-          <CardTitle>Your Campaigns</CardTitle>
+          <CardTitle className="text-orange-700">📋 Your Campaigns</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
             {adCampaigns.map((campaign) => (
-              <div key={campaign.id} className="p-4 rounded-lg border bg-card hover:shadow-md transition-smooth">
+              <div key={campaign.id} className="p-4 rounded-lg border border-orange-100 bg-white hover:shadow-md transition-smooth hover:border-orange-200">
                 <div className="flex items-start justify-between mb-3">
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
-                      <h3 className="font-semibold">{campaign.title}</h3>
-                      <Badge variant={getStatusColor(campaign.status)}>
+                      <h3 className="font-semibold text-foreground">{campaign.title}</h3>
+                      <Badge variant={getStatusColor(campaign.status)} className={campaign.status === 'published' ? 'bg-green-600' : ''}>
                         {campaign.status}
                       </Badge>
                       <Badge variant="outline" className={getPlatformColor(campaign.platform)}>
@@ -193,7 +195,7 @@ export default function MarketMate() {
                   </div>
                 </div>
 
-                <div className="mb-3 p-3 rounded bg-muted/50 text-sm">
+                <div className="mb-3 p-3 rounded bg-orange-50/50 text-sm border border-orange-100">
                   {campaign.caption}
                 </div>
 
@@ -215,18 +217,18 @@ export default function MarketMate() {
                   <div className="flex gap-2">
                     {campaign.status === "draft" && (
                       <>
-                        <Button variant="outline" size="sm">Edit</Button>
-                        <Button size="sm">Schedule</Button>
+                        <Button variant="outline" size="sm" className="border-orange-200 hover:bg-orange-50">Edit</Button>
+                        <Button size="sm" className="bg-orange-600 hover:bg-orange-700">Schedule</Button>
                       </>
                     )}
                     {campaign.status === "scheduled" && (
                       <>
-                        <Button variant="outline" size="sm">Reschedule</Button>
+                        <Button variant="outline" size="sm" className="border-orange-200 hover:bg-orange-50">Reschedule</Button>
                         <Button variant="destructive" size="sm">Cancel</Button>
                       </>
                     )}
                     {campaign.status === "published" && (
-                      <Button variant="outline" size="sm">View Analytics</Button>
+                      <Button variant="outline" size="sm" className="border-orange-200 hover:bg-orange-50">View Analytics</Button>
                     )}
                   </div>
                 </div>
