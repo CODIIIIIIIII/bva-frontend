@@ -1,69 +1,65 @@
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { TrendingUp, Calendar, Package, Sparkles } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { TrendingUp, Calendar, Package, Sparkles, Loader2 } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, ReferenceLine } from "recharts";
+import { useRestockStrategy } from "@/hooks/useRestock";
+import { toast } from "sonner";
+import { useAuth } from "@/contexts/AuthContext";
 
-const forecastData = [
-  { date: "Week 1", actual: 1200, predicted: null, restock: null },
-  { date: "Week 2", actual: 1450, predicted: null, restock: null },
-  { date: "Week 3", actual: 1300, predicted: null, restock: null },
-  { date: "Week 4", actual: 1650, predicted: null, restock: null },
-  { date: "Week 5", actual: null, predicted: 1800, restock: 2000 },
-  { date: "Week 6", actual: null, predicted: 1950, restock: 2000 },
-  { date: "Week 7", actual: null, predicted: 2100, restock: 2000 },
-  { date: "Week 8", actual: null, predicted: 1850, restock: 2000 },
-];
+const getPriorityColor = (priorityScore: number) => {
+  if (priorityScore >= 80) return "destructive";
+  if (priorityScore >= 60) return "outline";
+  return "secondary";
+};
 
-const restockRecommendations = [
-  {
-    product: "Wireless Earbuds Pro",
-    currentStock: 12,
-    recommendedRestock: 200,
-    confidence: 92,
-    reason: "High demand + payday season approaching",
-    priority: "critical"
-  },
-  {
-    product: "Smart Watch Series 5",
-    currentStock: 28,
-    recommendedRestock: 150,
-    confidence: 88,
-    reason: "Trending on TikTok + holiday season",
-    priority: "high"
-  },
-  {
-    product: "Power Bank 20000mAh",
-    currentStock: 34,
-    recommendedRestock: 100,
-    confidence: 85,
-    reason: "Consistent sales + summer travel season",
-    priority: "medium"
-  },
-  {
-    product: "Bluetooth Speaker Mini",
-    currentStock: 8,
-    recommendedRestock: 120,
-    confidence: 90,
-    reason: "Critical stock + high conversion rate",
-    priority: "critical"
-  },
-];
-
-const getPriorityColor = (priority: string) => {
-  switch (priority) {
-    case "critical":
-      return "destructive";
-    case "high":
-      return "outline";
-    case "medium":
-      return "secondary";
-    default:
-      return "default";
-  }
+const getPriorityLabel = (priorityScore: number) => {
+  if (priorityScore >= 80) return "critical";
+  if (priorityScore >= 60) return "high";
+  return "medium";
 };
 
 export default function RestockPlanner() {
+  const { user } = useAuth();
+  const [shopId, setShopId] = useState(user?.id || "SHOP-001");
+  const [budget, setBudget] = useState("50000");
+  const [goal, setGoal] = useState<"profit" | "volume" | "balanced">("balanced");
+  const [restockDays, setRestockDays] = useState("14");
+  
+  const restockMutation = useRestockStrategy();
+  const restockData = restockMutation.data?.data;
+
+  const handleGeneratePlan = async () => {
+    if (!shopId || !budget) {
+      toast.error("Please fill in all required fields");
+      return;
+    }
+
+    const budgetNum = parseFloat(budget);
+    if (isNaN(budgetNum) || budgetNum <= 0) {
+      toast.error("Budget must be a positive number");
+      return;
+    }
+
+    restockMutation.mutate({
+      shopId,
+      budget: budgetNum,
+      goal,
+      restockDays: restockDays ? parseInt(restockDays) : undefined,
+    });
+  };
+
+  // Prepare chart data from API response
+  const chartData = restockData?.recommendations?.slice(0, 8).map((rec, index) => ({
+    date: `Week ${index + 1}`,
+    predicted: rec.expectedRevenue / 100,
+    restock: rec.recommendedQty,
+  })) || [];
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -71,168 +67,264 @@ export default function RestockPlanner() {
           <h1 className="text-3xl font-bold text-foreground mb-2">Restock Planner</h1>
           <p className="text-muted-foreground">AI-powered demand forecasting and inventory planning</p>
         </div>
-        <Button className="gap-2 gradient-primary text-white border-0">
-          <Sparkles className="h-4 w-4" />
-          Generate Restock Plan
-        </Button>
       </div>
 
-      {/* Summary Cards */}
-      <div className="grid gap-4 md:grid-cols-4">
-        <Card className="stat-card">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Predicted Demand</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">7,845 units</div>
-            <p className="text-xs text-success flex items-center mt-1">
-              <TrendingUp className="h-3 w-3 mr-1" />
-              +24% vs last period
+      {/* Input Form */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Sparkles className="h-5 w-5" />
+            Generate Restock Plan
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid gap-4 md:grid-cols-4">
+            <div className="space-y-2">
+              <Label htmlFor="shopId">Shop ID</Label>
+              <Input
+                id="shopId"
+                value={shopId}
+                onChange={(e) => setShopId(e.target.value)}
+                placeholder="SHOP-001"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="budget">Budget (₱)</Label>
+              <Input
+                id="budget"
+                type="number"
+                value={budget}
+                onChange={(e) => setBudget(e.target.value)}
+                placeholder="50000"
+                min="0"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="goal">Goal</Label>
+              <Select value={goal} onValueChange={(value: "profit" | "volume" | "balanced") => setGoal(value)}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="profit">Maximize Profit</SelectItem>
+                  <SelectItem value="volume">Maximize Volume</SelectItem>
+                  <SelectItem value="balanced">Balanced</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="restockDays">Restock Days</Label>
+              <Input
+                id="restockDays"
+                type="number"
+                value={restockDays}
+                onChange={(e) => setRestockDays(e.target.value)}
+                placeholder="14"
+                min="1"
+                max="90"
+              />
+            </div>
+          </div>
+          <Button 
+            className="mt-4 gap-2" 
+            onClick={handleGeneratePlan}
+            disabled={restockMutation.isPending}
+          >
+            {restockMutation.isPending ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Generating...
+              </>
+            ) : (
+              <>
+                <Sparkles className="h-4 w-4" />
+                Generate Restock Plan
+              </>
+            )}
+          </Button>
+        </CardContent>
+      </Card>
+
+      {restockMutation.isError && (
+        <Card className="border-destructive">
+          <CardContent className="pt-6">
+            <p className="text-destructive">
+              {restockMutation.error?.message || "Failed to generate restock plan"}
             </p>
           </CardContent>
         </Card>
+      )}
 
-        <Card className="stat-card">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Restock Items</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">23</div>
-            <p className="text-xs text-muted-foreground mt-1">Products need restocking</p>
-          </CardContent>
-        </Card>
+      {restockData && (
+        <>
+          {/* Summary Cards */}
+          <div className="grid gap-4 md:grid-cols-4">
+            <Card className="stat-card">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm font-medium text-muted-foreground">Predicted Demand</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">{restockData.summary.totalQuantity} units</div>
+                <p className="text-xs text-success flex items-center mt-1">
+                  <TrendingUp className="h-3 w-3 mr-1" />
+                  {restockData.summary.expectedROI.toFixed(1)}% ROI
+                </p>
+              </CardContent>
+            </Card>
 
-        <Card className="stat-card">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Est. Investment</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">₱458,920</div>
-            <p className="text-xs text-muted-foreground mt-1">Total restock cost</p>
-          </CardContent>
-        </Card>
+            <Card className="stat-card">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm font-medium text-muted-foreground">Restock Items</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">{restockData.summary.totalProducts}</div>
+                <p className="text-xs text-muted-foreground mt-1">Products need restocking</p>
+              </CardContent>
+            </Card>
 
-        <Card className="stat-card">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Confidence Score</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-primary">89%</div>
-            <p className="text-xs text-muted-foreground mt-1">AI prediction accuracy</p>
-          </CardContent>
-        </Card>
-      </div>
+            <Card className="stat-card">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm font-medium text-muted-foreground">Est. Investment</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">₱{restockData.summary.totalCost.toLocaleString()}</div>
+                <p className="text-xs text-muted-foreground mt-1">
+                  {restockData.summary.budgetUtilization.toFixed(1)}% of budget
+                </p>
+              </CardContent>
+            </Card>
 
-      {/* Forecast Chart */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <TrendingUp className="h-5 w-5" />
-            Sales Forecast & Restock Levels
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <ResponsiveContainer width="100%" height={350}>
-            <LineChart data={forecastData}>
-              <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-              <XAxis dataKey="date" className="text-xs" />
-              <YAxis className="text-xs" />
-              <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--card))', border: '1px solid hsl(var(--border))' }} />
-              <Legend />
-              <ReferenceLine x="Week 4" stroke="hsl(var(--border))" strokeDasharray="3 3" />
-              <Line 
-                type="monotone" 
-                dataKey="actual" 
-                stroke="hsl(var(--chart-1))" 
-                strokeWidth={2} 
-                name="Actual Sales"
-                dot={{ fill: 'hsl(var(--chart-1))' }}
-              />
-              <Line 
-                type="monotone" 
-                dataKey="predicted" 
-                stroke="hsl(var(--chart-2))" 
-                strokeWidth={2} 
-                strokeDasharray="5 5"
-                name="Predicted Demand"
-                dot={{ fill: 'hsl(var(--chart-2))' }}
-              />
-              <Line 
-                type="monotone" 
-                dataKey="restock" 
-                stroke="hsl(var(--success))" 
-                strokeWidth={2} 
-                name="Recommended Stock"
-                dot={{ fill: 'hsl(var(--success))' }}
-              />
-            </LineChart>
-          </ResponsiveContainer>
-        </CardContent>
-      </Card>
+            <Card className="stat-card">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm font-medium text-muted-foreground">Expected Profit</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold text-primary">₱{restockData.summary.expectedProfit.toLocaleString()}</div>
+                <p className="text-xs text-muted-foreground mt-1">AI prediction</p>
+              </CardContent>
+            </Card>
+          </div>
 
-      {/* Restock Recommendations */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Package className="h-5 w-5" />
-            Restock Recommendations
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            {restockRecommendations.map((item, index) => (
-              <div key={index} className="flex items-center justify-between p-4 rounded-lg border bg-card hover:shadow-md transition-smooth">
-                <div className="flex-1">
-                  <div className="flex items-center gap-2 mb-1">
-                    <h3 className="font-semibold">{item.product}</h3>
-                    <Badge variant={getPriorityColor(item.priority)}>
-                      {item.priority}
-                    </Badge>
+          {/* Forecast Chart */}
+          {chartData.length > 0 && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <TrendingUp className="h-5 w-5" />
+                  Sales Forecast & Restock Levels
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ResponsiveContainer width="100%" height={350}>
+                  <LineChart data={chartData}>
+                    <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
+                    <XAxis dataKey="date" className="text-xs" />
+                    <YAxis className="text-xs" />
+                    <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--card))', border: '1px solid hsl(var(--border))' }} />
+                    <Legend />
+                    <Line 
+                      type="monotone" 
+                      dataKey="predicted" 
+                      stroke="hsl(var(--chart-2))" 
+                      strokeWidth={2} 
+                      strokeDasharray="5 5"
+                      name="Predicted Demand"
+                      dot={{ fill: 'hsl(var(--chart-2))' }}
+                    />
+                    <Line 
+                      type="monotone" 
+                      dataKey="restock" 
+                      stroke="hsl(var(--success))" 
+                      strokeWidth={2} 
+                      name="Recommended Stock"
+                      dot={{ fill: 'hsl(var(--success))' }}
+                    />
+                  </LineChart>
+                </ResponsiveContainer>
+              </CardContent>
+            </Card>
+          )}
+
+          {/* Restock Recommendations */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Package className="h-5 w-5" />
+                Restock Recommendations
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                {restockData.recommendations.map((item, index) => (
+                  <div key={index} className="flex items-center justify-between p-4 rounded-lg border bg-card hover:shadow-md transition-smooth">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 mb-1">
+                        <h3 className="font-semibold">{item.productName}</h3>
+                        <Badge variant={getPriorityColor(item.priorityScore)}>
+                          {getPriorityLabel(item.priorityScore)}
+                        </Badge>
+                      </div>
+                      <p className="text-sm text-muted-foreground mb-2">{item.reasoning}</p>
+                      <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                        <span>Current: <strong className="text-foreground">{item.currentStock} units</strong></span>
+                        <span>•</span>
+                        <span>Restock: <strong className="text-success">{item.recommendedQty} units</strong></span>
+                        <span>•</span>
+                        <span>Cost: <strong className="text-foreground">₱{item.totalCost.toLocaleString()}</strong></span>
+                        <span>•</span>
+                        <span>Profit: <strong className="text-success">₱{item.expectedProfit.toLocaleString()}</strong></span>
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button variant="outline">View Details</Button>
+                      <Button>Approve</Button>
+                    </div>
                   </div>
-                  <p className="text-sm text-muted-foreground mb-2">{item.reason}</p>
-                  <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                    <span>Current: <strong className="text-foreground">{item.currentStock} units</strong></span>
-                    <span>•</span>
-                    <span>Restock: <strong className="text-success">{item.recommendedRestock} units</strong></span>
-                    <span>•</span>
-                    <span>Confidence: <strong className="text-primary">{item.confidence}%</strong></span>
-                  </div>
-                </div>
-                <div className="flex gap-2">
-                  <Button variant="outline">View Details</Button>
-                  <Button>Approve</Button>
-                </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
+            </CardContent>
+          </Card>
 
-      {/* Context Factors */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Calendar className="h-5 w-5" />
-            Context Factors
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-            <div className="p-3 rounded-lg bg-primary/10 border border-primary/20">
-              <div className="text-sm font-medium text-primary mb-1">Payday Season</div>
-              <div className="text-xs text-muted-foreground">15th & 30th approaching - expect +30% sales</div>
-            </div>
-            <div className="p-3 rounded-lg bg-success/10 border border-success/20">
-              <div className="text-sm font-medium text-success mb-1">Holiday Season</div>
-              <div className="text-xs text-muted-foreground">Q4 shopping season - high demand period</div>
-            </div>
-            <div className="p-3 rounded-lg bg-warning/10 border border-warning/20">
-              <div className="text-sm font-medium text-warning mb-1">Summer Travel</div>
-              <div className="text-xs text-muted-foreground">Travel accessories trending +45%</div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+          {/* Insights */}
+          {restockData.insights && restockData.insights.length > 0 && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Calendar className="h-5 w-5" />
+                  AI Insights
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2">
+                  {restockData.insights.map((insight, index) => (
+                    <div key={index} className="p-3 rounded-lg bg-primary/10 border border-primary/20">
+                      <div className="text-sm text-foreground">{insight}</div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          )}
+
+          {/* Warnings */}
+          {restockData.warnings && restockData.warnings.length > 0 && (
+            <Card className="border-warning">
+              <CardHeader>
+                <CardTitle className="text-warning">Warnings</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2">
+                  {restockData.warnings.map((warning, index) => (
+                    <div key={index} className="p-3 rounded-lg bg-warning/10 border border-warning/20">
+                      <div className="text-sm text-warning">{warning}</div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          )}
+        </>
+      )}
     </div>
   );
 }

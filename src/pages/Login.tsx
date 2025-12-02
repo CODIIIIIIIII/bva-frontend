@@ -5,20 +5,38 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
+import { useAuth } from "@/contexts/AuthContext";
+import { AxiosError } from "axios";
 
 export default function Login() {
   const navigate = useNavigate();
+  const { login, isLoading } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (email && password) {
+    if (!email || !password) {
+      toast.error("Please enter email and password");
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      await login(email, password);
       toast.success("Login successful!");
       navigate("/dashboard");
-    } else {
-      toast.error("Please enter email and password");
+    } catch (error) {
+      const axiosError = error as AxiosError<{ error?: string }>;
+      toast.error(
+        axiosError.response?.data?.error || 
+        axiosError.message || 
+        "Login failed. Please check your credentials."
+      );
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -26,8 +44,12 @@ export default function Login() {
     <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-primary/10 via-background to-accent/10 p-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-primary mb-4">
-            <span className="text-2xl font-bold text-primary-foreground">BVA</span>
+          <div className="flex justify-center mb-4">
+            <img 
+              src="/bva-logo.png" 
+              alt="BVA Logo" 
+              className="h-20 w-auto object-contain"
+            />
           </div>
           <h1 className="text-3xl font-bold text-foreground mb-2">Business Virtual Assistant</h1>
           <p className="text-muted-foreground">AI-powered inventory & marketing automation</p>
@@ -64,8 +86,8 @@ export default function Login() {
                 />
               </div>
 
-              <Button type="submit" className="w-full">
-                Sign In
+              <Button type="submit" className="w-full" disabled={isSubmitting || isLoading}>
+                {isSubmitting ? "Signing in..." : "Sign In"}
               </Button>
 
               <div className="text-center text-sm text-muted-foreground">

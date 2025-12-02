@@ -41,16 +41,20 @@ export function AppSidebar() {
       <SidebarHeader className="border-b border-sidebar-border p-4">
         {!isCollapsed && (
           <div className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-sm">BVA</span>
-            </div>
+            <img 
+              src="/bva-logo.png" 
+              alt="BVA Logo" 
+              className="h-8 w-8 object-contain"
+            />
             <span className="font-semibold text-sidebar-foreground">Business VA</span>
           </div>
         )}
         {isCollapsed && (
-          <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center mx-auto">
-            <span className="text-primary-foreground font-bold text-sm">B</span>
-          </div>
+          <img 
+            src="/bva-logo.png" 
+            alt="BVA Logo" 
+            className="h-8 w-8 object-contain mx-auto"
+          />
         )}
       </SidebarHeader>
 
@@ -95,7 +99,11 @@ export function AppSidebar() {
         <Button 
           variant="ghost" 
           className="w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent"
-          onClick={() => window.location.href = '/'}
+          onClick={() => {
+            localStorage.removeItem("auth_token");
+            localStorage.removeItem("user");
+            window.location.href = '/';
+          }}
         >
           <LogOut className={isCollapsed ? "h-5 w-5" : "h-5 w-5 mr-3"} />
           {!isCollapsed && <span>Logout</span>}
