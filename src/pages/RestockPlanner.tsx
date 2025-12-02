@@ -62,22 +62,22 @@ export default function RestockPlanner() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold text-foreground mb-2">Restock Planner</h1>
-          <p className="text-muted-foreground">AI-powered demand forecasting and inventory planning</p>
+      <div className="bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg p-8 text-white mb-8">
+        <div className="space-y-2">
+          <h1 className="text-4xl font-bold">📈 Restock Planner</h1>
+          <p className="text-purple-100">AI-powered demand forecasting and intelligent inventory planning to maximize profits</p>
         </div>
       </div>
 
       {/* Input Form */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
+      <Card className="border-purple-200 bg-gradient-to-br from-white to-purple-50/20 hover:shadow-lg transition-shadow">
+        <CardHeader className="bg-gradient-to-r from-purple-50 to-pink-50 border-b border-purple-100">
+          <CardTitle className="flex items-center gap-2 text-purple-600">
             <Sparkles className="h-5 w-5" />
-            Generate Restock Plan
+            ✨ Generate Restock Plan
           </CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="pt-6">
           <div className="grid gap-4 md:grid-cols-4">
             <div className="space-y-2">
               <Label htmlFor="shopId">Shop ID</Label>
@@ -86,6 +86,7 @@ export default function RestockPlanner() {
                 value={shopId}
                 onChange={(e) => setShopId(e.target.value)}
                 placeholder="SHOP-001"
+                className="border-purple-200 focus:ring-purple-500"
               />
             </div>
             <div className="space-y-2">
@@ -97,12 +98,13 @@ export default function RestockPlanner() {
                 onChange={(e) => setBudget(e.target.value)}
                 placeholder="50000"
                 min="0"
+                className="border-purple-200 focus:ring-purple-500"
               />
             </div>
             <div className="space-y-2">
               <Label htmlFor="goal">Goal</Label>
               <Select value={goal} onValueChange={(value: "profit" | "volume" | "balanced") => setGoal(value)}>
-                <SelectTrigger>
+                <SelectTrigger className="border-purple-200">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -122,11 +124,12 @@ export default function RestockPlanner() {
                 placeholder="14"
                 min="1"
                 max="90"
+                className="border-purple-200 focus:ring-purple-500"
               />
             </div>
           </div>
           <Button 
-            className="mt-4 gap-2" 
+            className="mt-4 gap-2 bg-purple-600 hover:bg-purple-700" 
             onClick={handleGeneratePlan}
             disabled={restockMutation.isPending}
           >

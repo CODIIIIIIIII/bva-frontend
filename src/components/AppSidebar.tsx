@@ -95,19 +95,22 @@ export function AppSidebar() {
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter className="border-t border-sidebar-border p-4">
-        <Button 
-          variant="ghost" 
-          className="w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent"
-          onClick={() => {
-            localStorage.removeItem("auth_token");
-            localStorage.removeItem("user");
-            window.location.href = '/';
-          }}
-        >
-          <LogOut className={isCollapsed ? "h-5 w-5" : "h-5 w-5 mr-3"} />
-          {!isCollapsed && <span>Logout</span>}
-        </Button>
+      <SidebarFooter className="border-t border-sidebar-border">
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              onClick={() => {
+                localStorage.removeItem("auth_token");
+                localStorage.removeItem("user");
+                window.location.href = '/';
+              }}
+              className="text-sidebar-foreground hover:bg-sidebar-accent/50 cursor-pointer"
+            >
+              <LogOut className={isCollapsed ? "h-5 w-5" : "h-5 w-5 mr-3"} />
+              {!isCollapsed && <span>Logout</span>}
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
       </SidebarFooter>
     </Sidebar>
   );
